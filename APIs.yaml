@@ -1,0 +1,1289 @@
+sources:
+  # ========== 稳定新闻兜底源 ==========
+  - id: chinanews_scroll
+    name: 中国新闻网-即时新闻
+    source_type: rss
+    enabled: true
+    url: "https://www.chinanews.com.cn/rss/scroll-news.xml"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    request: &default_request
+      timeout_seconds: 15
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_full_article: false
+
+  - id: govcn_policy
+    name: 中国政府网-政策新闻
+    source_type: rss
+    enabled: true
+    url: "http://www.gov.cn/govweb/jsonTag/tp/rss.xml"
+    default_event_type: "policy_general"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: govcn_news_politics
+    name: 中国政府网-新闻时政
+    source_type: rss
+    enabled: true
+    url: "http://www.gov.cn/pushinfo/v150203/rss.xml"
+    default_event_type: "policy_general"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  # ========= 国家统计局 =========
+  # 官方 RSS 页面列出的两个源：最新发布、数据解读。
+  - id: stats_latest_release
+    name: 国家统计局-最新发布
+    source_type: rss
+    enabled: true
+    url: "https://www.stats.gov.cn/sj/zxfb/rss.xml"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: stats_data_interpretation
+    name: 国家统计局-数据解读
+    source_type: rss
+    enabled: true
+    url: "https://www.stats.gov.cn/sj/sjjd/rss.xml"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  # ========= 香港交易所 HKEX =========
+  # 官方 RSS。适合市场通讯、监管通讯、上市规则等事件。
+  - id: hkex_news_releases
+    name: 香港交易所-新闻稿
+    source_type: rss
+    enabled: true
+    url: "https://www.hkex.com.hk/Services/RSS-Feeds/News-Releases?sc_lang=zh-HK"
+    default_event_type: "market_commentary"
+    country: "HK"
+    language: "zh-HK"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: hkex_regulatory_announcements
+    name: 香港交易所-监管通讯
+    source_type: rss
+    enabled: true
+    url: "https://www.hkex.com.hk/Services/RSS-Feeds/regulatory-announcements?sc_lang=zh-HK"
+    default_event_type: "regulation"
+    country: "HK"
+    language: "zh-HK"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: hkex_market_communications
+    name: 香港交易所-市场通讯
+    source_type: rss
+    enabled: true
+    url: "https://www.hkex.com.hk/Services/RSS-Feeds/market-communications?sc_lang=zh-HK"
+    default_event_type: "market_commentary"
+    country: "HK"
+    language: "zh-HK"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: hkex_listing_rules_guidance
+    name: 香港交易所-上市规则与指引修订
+    source_type: rss
+    enabled: true
+    url: "https://www.hkex.com.hk/Services/RSS-Feeds/Updates-to-Rules-and-Guidance-on-Listing-Matters?sc_lang=zh-hk"
+    default_event_type: "regulation"
+    country: "HK"
+    language: "zh-HK"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: hkex_sehk_trading_rules
+    name: 香港交易所-联交所交易规则修订
+    source_type: rss
+    enabled: false
+    url: "https://www.hkex.com.hk/Services/RSS-Feeds/Updates-to-Trading-Rules-of-SEHK?sc_lang=zh-hk"
+    default_event_type: "regulation"
+    country: "HK"
+    language: "zh-HK"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  # ========= 香港证监会 SFC =========
+  # 注意：这是香港 SFC，不是中国证监会 CSRC。若只关注大陆市场，可先关闭。
+  # 这里先保留为 false，避免和 CSRC 混淆；需要时改 true。
+  - id: hksfc_press_releases
+    name: 香港证监会-新闻稿
+    source_type: rss
+    enabled: true
+    url: "https://www.sfc.hk/en/RSS-Feeds/Press-releases"
+    default_event_type: "regulation"
+    country: "HK"
+    language: "en"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: hksfc_circulars
+    name: 香港证监会-通函
+    source_type: rss
+    enabled: true
+    url: "https://www.sfc.hk/en/RSS-Feeds/Circulars"
+    default_event_type: "regulation"
+    country: "HK"
+    language: "en"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: wallstreetcn_anyfeeder
+    name: 华尔街见闻-综合
+    source_type: rss
+    enabled: true
+    url: "https://plink.anyfeeder.com/weixin/wallstreetcn"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  # ========== 中国人民银行 PBC：官网网页列表 ==========
+  - id: pbc_open_market
+    name: 中国人民银行-公开市场业务
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/index.html"
+    base_url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/"
+    default_event_type: "monetary_policy"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.pbc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 6
+    date_parent_depth: 1
+    exclude_title_keywords: ["概述", "简介", "历史数据"]
+    request: *default_request
+
+  - id: pbc_lpr
+    name: 中国人民银行-贷款市场报价利率LPR
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/index.html"
+    base_url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/"
+    default_event_type: "monetary_policy"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.pbc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 6
+    date_parent_depth: 1
+    exclude_title_keywords: ["利率水平", "现行利率水平", "历史数据", "利率政策介绍"]
+    request: *default_request
+
+  - id: pbc_fx_fixing
+    name: 中国人民银行-人民币汇率中间价公告
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/index.html"
+    base_url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/"
+    default_event_type: "monetary_policy"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.pbc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 6
+    date_parent_depth: 1
+    request: *default_request
+
+  - id: pbc_policy_reports
+    name: 中国人民银行-货币政策执行报告
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/index.html"
+    base_url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/"
+    default_event_type: "monetary_policy"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.pbc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 6
+    date_parent_depth: 1
+    exclude_title_keywords: ["简介"]
+    request: *default_request
+
+  # ========== 中国证监会 CSRC：官网 common_list 网页 ==========
+  # 说明：我没有找到证监会官网稳定公开 JSON 列表接口。证监会目前可直接利用 common_list.shtml 中的标题/日期。
+  # 你本地之前访问 csrc.gov.cn 出现 ProxyError，所以这里默认 false；网络环境稳定时可改 true。
+  - id: csrc_news_commonlist
+    name: 中国证监会-新闻发布-官网列表
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.csrc.gov.cn/csrc/xwfb/index.shtml"
+    base_url: "https://www.csrc.gov.cn/csrc/xwfb/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.csrc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  - id: csrc_announcements_commonlist
+    name: 中国证监会-证监会公告-官网列表
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.csrc.gov.cn/csrc/c101954/common_list.shtml"
+    base_url: "https://www.csrc.gov.cn/csrc/c101954/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.csrc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  - id: csrc_overseas_listing
+    name: 中国证监会-境外上市备案相关公示
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.csrc.gov.cn/csrc/c100098/common_list.shtml"
+    base_url: "https://www.csrc.gov.cn/csrc/c100098/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.csrc.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  # ========== 内地交易所/上市公司公告：CNINFO JSON 接口 ==========
+  # CNINFO 首页明确覆盖深市、沪市、北交所公告；这里用其 JSON 查询接口统一拉取上市公司公告。
+  # 如果单个交易所官网页面 JS 加载失败，CNINFO 通常更稳定。
+  - id: cninfo_szse_announcements
+    name: 巨潮资讯-CNINFO-深市公告JSON
+    source_type: cninfo_announcements
+    enabled: false
+    url: "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+    default_event_type: "company_action"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    query:
+      column: "szse"
+      tabName: "fulltext"
+      pageSize: 20
+      se_date_days: 3
+      isHLtitle: true
+
+  - id: cninfo_sse_announcements
+    name: 巨潮资讯-CNINFO-沪市公告JSON
+    source_type: cninfo_announcements
+    enabled: false
+    url: "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+    default_event_type: "company_action"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    query:
+      column: "sse"
+      tabName: "fulltext"
+      pageSize: 20
+      se_date_days: 3
+      isHLtitle: true
+
+  - id: cninfo_bse_announcements
+    name: 巨潮资讯-CNINFO-北交所公告JSON
+    source_type: cninfo_announcements
+    enabled: false
+    url: "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+    default_event_type: "company_action"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    query:
+      column: "bj"
+      tabName: "fulltext"
+      pageSize: 20
+      se_date_days: 3
+      isHLtitle: true
+
+  # ========== 交易所官网公告：优先保留监管/业务类，不依赖公司公告接口 ==========
+  - id: sse_general_announcements
+    name: 上海证券交易所-上交所一般公告
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.sse.com.cn/disclosure/announcement/general/"
+    base_url: "https://www.sse.com.cn/disclosure/announcement/general/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.sse.com.cn", "static.sse.com.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  - id: szse_general_notice
+    name: 深圳证券交易所-本所通知公告
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.szse.cn/disclosure/notice/general/index.html"
+    base_url: "https://www.szse.cn/disclosure/notice/general/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.szse.cn", "docs.static.szse.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  - id: szse_inquiry_letters
+    name: 深圳证券交易所-问询函件
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.szse.cn/disclosure/supervision/inquire/index.html"
+    base_url: "https://www.szse.cn/disclosure/supervision/inquire/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.szse.cn", "docs.static.szse.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+
+  - id: bse_exchange_announcements
+    name: 北京证券交易所-北交所公告
+    source_type: webpage_list
+    enabled: false
+    url: "https://www.bseinfo.net/disclosure/vocational.html"
+    base_url: "https://www.bseinfo.net/disclosure/"
+    default_event_type: "regulation"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.bseinfo.net"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    request: *default_request
+# =========================
+# 中国人民银行 / 央行相关
+# =========================
+  - id: pbc_news_main
+    name: 中国人民银行-新闻
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "monetary_policy"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: pbc_open_market_all
+    name: 中国人民银行-公开市场业务总页
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/index.html"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "monetary_policy"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: pbc_lpr
+    name: 中国人民银行-LPR公告
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "monetary_policy"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  # 人民币汇率中间价：CFETS/中国货币网是实际发布端，央行授权发布。
+  - id: chinamoney_rmb_midrate_notice
+    name: 中国货币网-人民币汇率中间价公告
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.chinamoney.com.cn/chinese/ccprnoticemain/"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "fx"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  # ========== 国家外汇管理局 SAFE：外储/黄金/外汇数据核心源 ==========
+  - id: safe_data_interpretation
+    name: 国家外汇管理局-数据解读
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/sjjd/index.html"
+    base_url: "https://www.safe.gov.cn/safe/sjjd/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: false
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  - id: safe_fx_reserves
+    name: 国家外汇管理局-外汇储备
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/whcb/index.html"
+    base_url: "https://www.safe.gov.cn/safe/whcb/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: false
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  - id: safe_statistics_list
+    name: 国家外汇管理局-统计数据
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/tjsj1/index.html"
+    base_url: "https://www.safe.gov.cn/safe/tjsj1/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 6
+    require_date: false
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: true
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  # ========== 新华网官方 RSS：官方但缺 pubDate，用原文页回填时间 ==========
+  - id: xinhua_politics_rss_article_date
+    name: 新华网-时政RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/politics/news_politics.xml"
+    default_event_type: "policy_general"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_world_rss_article_date
+    name: 新华网-国际RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/world/news_world.xml"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_finance_rss_article_date
+    name: 新华网-金融RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/finance/news_finance.xml"
+    default_event_type: "market_commentary"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_fortune_rss_article_date
+    name: 新华网-财经RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/fortune/news_fortune.xml"
+    default_event_type: "market_commentary"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_energy_rss_article_date
+    name: 新华网-能源RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/energy/news_energy.xml"
+    default_event_type: "commodity_energy"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  # ========== 央视网：列表页常缺时间，用原文页回填 ==========
+  - id: cctv_news_home_article_date
+    name: 央视网-新闻频道-原文时间回填
+    source_type: webpage_list
+    enabled: true
+    url: "https://news.cctv.com/"
+    base_url: "https://news.cctv.com/"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["news.cctv.com", "jingji.cctv.com", "tv.cctv.com", "www.cctv.com"]
+    min_title_length: 8
+    require_date: true
+    fetch_article_date: true
+    include_url_patterns: ["cctv.com", "cctv.cn"]
+    exclude_title_keywords: ["新闻联播", "焦点访谈", "点击加载更多", "列表浏览", "卡片浏览"]
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+
+  - id: cctv_world_article_date
+    name: 央视网-国际新闻-原文时间回填
+    source_type: webpage_list
+    enabled: true
+    url: "https://news.cctv.com/world/"
+    base_url: "https://news.cctv.com/world/"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["news.cctv.com"]
+    min_title_length: 8
+    require_date: true
+    fetch_article_date: true
+    include_url_patterns: ["news.cctv.com"]
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+
+  # =========================
+  # 国家统计局 NBS：宏观数据一手源
+  # =========================
+  - id: nbs_latest_rss
+    name: 国家统计局-最新发布RSS
+    enabled: true
+    source_type: rss
+    url: "https://www.stats.gov.cn/sj/zxfb/rss.xml"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "statistics"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: nbs_data_interpretation_rss
+    name: 国家统计局-数据解读RSS
+    enabled: true
+    source_type: rss
+    url: "https://www.stats.gov.cn/sj/sjjd/rss.xml"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "statistics"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  # =========================
+  # 中国政府网：政策/国务院一手源
+  # =========================
+  - id: govcn_yaowen
+    name: 中国政府网-要闻
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.gov.cn/yaowen/"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "policy_general"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: govcn_zhengce
+    name: 中国政府网-政策
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.gov.cn/zhengce/"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "policy_general"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: govcn_gwyzcwj
+    name: 中国政府网-国务院政策文件
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.gov.cn/zhengce/zhengcewenjianku/"
+    country: "CN"
+    language: "zh-CN"
+    default_event_type: "policy_general"
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+   
+# International information sources to paste under `sources:` in APIs.yaml
+# These sources are mostly official RSS feeds or official webpage_list pages.
+# Keep `enabled: true` for the first test run, then review data/source_health_YYYYMMDD.jsonl.
+
+# =========================
+# US central bank / regulator
+  # =========================
+  - id: fed_press_all
+    name: Federal Reserve - All Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.federalreserve.gov/feeds/press_all.xml"
+    country: US
+    language: en-US
+    default_event_type: monetary_policy
+    tags: [international, us, central_bank, federal_reserve]
+
+  - id: fed_press_monetary_policy
+    name: Federal Reserve - Monetary Policy Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.federalreserve.gov/feeds/press_monetary.xml"
+    country: US
+    language: en-US
+    default_event_type: monetary_policy
+    tags: [international, us, central_bank, monetary_policy, federal_reserve]
+
+  - id: fed_speeches_testimony
+    name: Federal Reserve - Speeches and Testimony
+    enabled: true
+    source_type: rss
+    url: "https://www.federalreserve.gov/feeds/speeches_and_testimony.xml"
+    country: US
+    language: en-US
+    default_event_type: monetary_policy
+    tags: [international, us, central_bank, speeches, federal_reserve]
+
+  - id: fed_h15_selected_rates
+    name: Federal Reserve - Selected Interest Rates H.15
+    enabled: true
+    source_type: rss
+    url: "https://www.federalreserve.gov/feeds/h15.xml"
+    country: US
+    language: en-US
+    default_event_type: statistics
+    tags: [international, us, rates, statistics, federal_reserve]
+
+  - id: sec_press_releases
+    name: SEC - Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.sec.gov/news/pressreleases.rss"
+    country: US
+    language: en-US
+    default_event_type: regulation
+    tags: [international, us, sec, regulation]
+
+  - id: sec_litigation_releases
+    name: SEC - Litigation Releases
+    enabled: false
+    source_type: rss
+    url: "https://www.sec.gov/enforcement-litigation/litigation-releases/rss"
+    country: US
+    language: en-US
+    default_event_type: regulation
+    tags: [international, us, sec, litigation, enforcement]
+
+  # =========================
+  # Europe / UK / Japan central banks
+  # =========================
+  - id: ecb_press
+    name: ECB - Press Releases, Speeches, Interviews and Transcripts
+    enabled: true
+    source_type: rss
+    url: "https://www.ecb.europa.eu/rss/press.html"
+    country: EU
+    language: en
+    default_event_type: monetary_policy
+    tags: [international, eu, central_bank, ecb, monetary_policy]
+
+  - id: ecb_statistics_press
+    name: ECB - Statistical Press Releases
+    enabled: false
+    source_type: rss
+    url: "https://www.ecb.europa.eu/rss/stats.html"
+    country: EU
+    language: en
+    default_event_type: statistics
+    tags: [international, eu, ecb, statistics]
+
+  - id: boe_news
+    name: Bank of England - News
+    enabled: false
+    source_type: rss
+    url: "https://www.bankofengland.co.uk/rss/news"
+    country: UK
+    language: en-GB
+    default_event_type: monetary_policy
+    tags: [international, uk, central_bank, bank_of_england]
+
+  - id: boe_speeches
+    name: Bank of England - Speeches
+    enabled: false
+    source_type: rss
+    url: "https://www.bankofengland.co.uk/rss/speeches"
+    country: UK
+    language: en-GB
+    default_event_type: monetary_policy
+    tags: [international, uk, central_bank, speeches, bank_of_england]
+
+  - id: boj_whats_new
+    name: Bank of Japan - What's New
+    enabled: true
+    source_type: rss
+    url: "https://www.boj.or.jp/en/rss/whatsnew.xml"
+    country: JP
+    language: en
+    default_event_type: monetary_policy
+    tags: [international, japan, central_bank, boj, monetary_policy]
+
+  - id: boj_statistics
+    name: Bank of Japan - Statistics RSS
+    enabled: true
+    source_type: rss
+    url: "https://www.boj.or.jp/en/rss/statistics.xml"
+    country: JP
+    language: en
+    default_event_type: statistics
+    tags: [international, japan, boj, statistics]
+
+  # =========================
+  # International financial institutions
+  # =========================
+  - id: bis_press_releases
+    name: BIS - Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.bis.org/doclist/all_pressrels.rss"
+    country: INTL
+    language: en
+    default_event_type: monetary_policy
+    tags: [international, bis, central_bank, financial_stability]
+
+  - id: bis_central_bank_speeches
+    name: BIS - Central Bankers' Speeches
+    enabled: true
+    source_type: rss
+    url: "https://www.bis.org/doclist/cbspeeches.rss"
+    country: INTL
+    language: en
+    default_event_type: monetary_policy
+    tags: [international, bis, central_bank, speeches]
+
+  - id: bis_statistics
+    name: BIS - Statistical Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.bis.org/doclist/all_statistics.rss"
+    country: INTL
+    language: en
+    default_event_type: statistics
+    tags: [international, bis, statistics]
+
+  # =========================
+  # Commodities / energy / geopolitics
+  # =========================
+  - id: eia_rss_whats_new
+    name: US EIA - What's New
+    enabled: true
+    source_type: rss
+    url: "https://www.eia.gov/rss/todayinenergy.xml"
+    country: US
+    language: en-US
+    default_event_type: commodity_energy
+    tags: [international, us, energy, oil, gas, eia]
+
+  - id: ustr_press_releases
+    name: USTR - Press Releases
+    enabled: true
+    source_type: webpage_list
+    url: "https://ustr.gov/about-us/policy-offices/press-office/press-releases"
+    country: US
+    language: en-US
+    default_event_type: geopolitics
+    tags: [international, us, trade, tariff, ustr]
+
+  - id: us_treasury_press_releases
+    name: US Treasury - Press Releases
+    enabled: true
+    source_type: webpage_list
+    url: "https://home.treasury.gov/news/press-releases"
+    country: US
+    language: en-US
+    default_event_type: geopolitics
+    tags: [international, us, treasury, sanctions, fiscal_policy]
+
+  - id: ofac_press_releases
+    name: OFAC - Sanctions Press Releases
+    enabled: true
+    source_type: webpage_list
+    url: "https://ofac.treasury.gov/press-releases"
+    country: US
+    language: en-US
+    default_event_type: geopolitics
+    tags: [international, us, sanctions, ofac, treasury]
+
+  # =========================
+  # General international news
+  # =========================
+  - id: bbc_world
+    name: BBC News - World
+    enabled: false
+    source_type: rss
+    url: "http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/world/rss.xml"
+    country: UK
+    language: en-GB
+    default_event_type: geopolitics
+    tags: [international, news, world, bbc]
+
+  - id: bbc_business
+    name: BBC News - Business
+    enabled: false
+    source_type: rss
+    url: "http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/business/rss.xml"
+    country: UK
+    language: en-GB
+    default_event_type: market_commentary
+    tags: [international, news, business, bbc]
+
+  # Optional: Google News wrappers for Reuters/AP. They are useful for testing but not official source feeds.
+  # Enable only if you accept Google News as an aggregator layer.
+  - id: google_news_reuters_business
+    name: Google News - Reuters Business Search
+    enabled: false
+    source_type: rss
+    url: "https://news.google.com/rss/search?q=site%3Areuters.com%2Fbusiness&hl=en-US&gl=US&ceid=US%3Aen"
+    country: INTL
+    language: en-US
+    default_event_type: market_commentary
+    tags: [international, aggregator, reuters, business]
+
+  - id: google_news_ap_business
+    name: Google News - AP Business Search
+    enabled: false
+    source_type: rss
+    url: "https://news.google.com/rss/search?q=site%3Aapnews.com%2Fbusiness&hl=en-US&gl=US&ceid=US%3Aen"
+    country: INTL
+    language: en-US
+    default_event_type: market_commentary
+    tags: [international, aggregator, ap, business]
+
+  - id: us_eia_press_releases
+    name: EIA - Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.eia.gov/rss/press_rss.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_cftc_general_press
+    name: CFTC - General Press Releases
+    enabled: true
+    source_type: rss
+    url: "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+      
+  
+  - id: us_ftc_press_releases
+    name: FTC - Press Releases
+    enabled: false
+    source_type: rss
+    url: "https://www.ftc.gov/feeds/press-release.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_ftc_competition_press
+    name: FTC - Competition Press Releases
+    enabled: false
+    source_type: rss
+    url: "https://www.ftc.gov/feeds/press-release-competition.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_whitehouse_briefings
+    name: White House - Briefings & Statements
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.whitehouse.gov/briefings-statements/"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_whitehouse_fact_sheets
+    name: White House - Fact Sheets
+    enabled: true
+    source_type: webpage_list
+    url: "https://www.whitehouse.gov/fact-sheets/"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_treasury_press_releases
+    name: U.S. Treasury - Press Releases
+    enabled: true
+    source_type: webpage_list
+    url: "https://home.treasury.gov/news/press-releases"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_doj_antitrust_press
+    name: DOJ Antitrust - Press Releases
+    enabled: false
+    source_type: webpage_list
+    url: "https://www.justice.gov/atr/press-releases"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_npr_business
+    name: NPR - Business
+    enabled: true
+    source_type: rss
+    url: "https://feeds.npr.org/1006/rss.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_cnbc_top_news
+    name: CNBC - Top News
+    enabled: false
+    source_type: rss
+    url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_cnbc_markets
+    name: CNBC - Markets
+    enabled: false
+    source_type: rss
+    url: "https://www.cnbc.com/id/10001147/device/rss/rss.html"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_wsj_markets
+    name: WSJ - Markets
+    enabled: true
+    source_type: rss
+    url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_wsj_world
+    name: WSJ - World News
+    enabled: true
+    source_type: rss
+    url: "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_marketwatch_top
+    name: MarketWatch - Top Stories
+    enabled: true
+    source_type: rss
+    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  # --- High-volume Google News wrappers, not official feeds. Enable one by one if needed. ---
+
+  - id: us_google_reuters_business_24h
+    name: Google News - Reuters Business 24h
+    enabled: false
+    source_type: rss
+    url: "https://news.google.com/rss/search?q=site%3Areuters.com%20business%20OR%20markets%20OR%20stocks%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_google_ap_business_24h
+    name: Google News - AP Business 24h
+    enabled: false
+    source_type: rss
+    url: "https://news.google.com/rss/search?q=site%3Aapnews.com%20business%20OR%20economy%20OR%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  - id: us_google_bloomberg_markets_24h
+    name: Google News - Bloomberg Markets 24h
+    enabled: false
+    source_type: rss
+    url: "https://news.google.com/rss/search?q=site%3Abloomberg.com%20markets%20OR%20stocks%20OR%20economy%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    country: US
+    language: en-US
+    timeout: 20
+    headers:
+      User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+  # ========== 参考消息：RSSHub 路由测试 ==========
+  # 参考消息官网存在；RSSHub 文档有 /cankaoxiaoxi/column/:id 路由。
+  # 公共 rsshub.app 偶尔 403/限流，如失败可换自建 RSSHub 或其他镜像。
+  - id: cankaoxiaoxi_diyi_rsshub
+    name: 参考消息-第一关注-RSSHub
+    source_type: rss
+    enabled: false
+    url: "https://rsshub.app/cankaoxiaoxi/column/diyi"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: cankaoxiaoxi_international_rsshub
+    name: 参考消息-国际-RSSHub
+    source_type: rss
+    enabled: false
+    url: "https://rsshub.app/cankaoxiaoxi/column/gj"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  # ========== 保留但默认关闭的旧 RSS 源 ==========
+  - id: chinanews_finance
+    name: 中国新闻网-财经新闻
+    source_type: rss
+    enabled: false
+    url: "https://www.chinanews.com.cn/rss/fortune.xml"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+  - id: chinanews_stock
+    name: 中国新闻网-证券新闻
+    source_type: rss
+    enabled: false
+    url: "https://www.chinanews.com.cn/rss/stock.xml"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    request: *default_request
+    parsing:
+      fetch_full_article: false
+
+runtime:
+  llm:
+    enabled: true
+    provider: "ollama"
+    base_url: "http://localhost:11434"
+    # model: "minimax-m3:cloud"
+    model: "minimax-m3:cloud"
+    # model: "qwen3.5:cloud"
+    # model: "gpt-oss:20b-cloud"
+    # model: "glm5.1:cloud"
+    timeout_seconds: 300
+    temperature: 0.0
+
+    # 每轮最多用 LLM 校验多少条。在线模型速度更快，但先不要太大，避免成本/频率问题。
+    max_events_per_round: 50
+
+    # 规则重要性低于该值的新闻不送 LLM；想让 LLM 全部校验可设为 1。
+    min_rule_importance_for_llm: 1
+
+    # true = 只有 LLM 成功校验的新闻才推送；false = LLM 失败时仍用规则结果推送。
+    require_ok_for_push: false
+
+    event_analysis_prompt: "prompts/event_analysis_zh.txt"
+    chat_prompt: "prompts/chat_with_events_zh.txt"
+  data_dir: "data"
+  log_dir: "logs"
+  db_path: "data/events.db"
+  stock_csv_path: "data/stocks.csv"
+  importance_boosts_path: "configs/importance_boosts.yaml"
+  debug_pipeline: true
+# runtime:
+#   sleep_seconds: 60
+#   max_events_per_source_per_round: 20
+#   data_dir: "data"
+#   log_dir: "logs"
+#   db_path: "data/events.db"
+#   stock_csv_path: "data/stocks.csv"
+#   debug_pipeline: true
+#   api:
+#     db_path: "data/events.db"
+#     allow_origins: ["*"]
+#   filters:
+#     require_published_at: true
+#     min_importance_score: 2
+#     max_event_age_days: 3
+#   llm:
+#     # v10.1: 推送前强制用 LLM 校验候选新闻，并生成“利多/利空 + 资产”影响摘要。
+#     # 如果你的 Ollama 模型名不是下面这个，请先运行 ollama list 后修改 model。
+#     enabled: true
+#     provider: "ollama"        # ollama / openai_compatible
+#     base_url: "http://localhost:11434"
+#     model: "deepseek-r1:8b"      # 改成你本地 ollama list 中的 8B 模型名，例如 qwen2.5:7b-instruct
+#     timeout_seconds: 300
+#     temperature: 0.0
+#     # v10.2: prompt 已从 Python 文件拆到 prompts/，后续调 prompt 只改 txt 文件。
+#     event_analysis_prompt: "prompts/event_analysis_zh.txt"
+#     chat_prompt: "prompts/chat_with_events_zh.txt"
+#     max_events_per_round: 5   # 仅在非推送强制校验模式下使用；v10.1+ 对推送候选会全部校验
+#     min_rule_importance_for_llm: 1
+#     require_ok_for_push: true  # true 时，LLM 失败/跳过的事件不会推送
+#     # 如果使用联网的 OpenAI-compatible 模型，示例：
+#     # provider: "openai_compatible"
+#     # base_url: "https://api.openai.com"
+#     # model: "gpt-4o-mini"
+#     # api_key_env: "OPENAI_API_KEY"
+
+push:
+  channels:
+    - type: console
+      enabled: true
+
+    - type: app
+      enabled: true
+      provider: ntfy
+      server_url: "https://ntfy.sh"
+      topic: "ahha-news-MINT"
+      topic_env: ""
+      min_importance_score: 2
+      priority: "default"
+      tags: ["newspaper", "cn"]
+      max_body_chars: 1200
+      delay_seconds: 0.2
+
+    - type: email
+      enabled: false
+      min_importance_score: 2
+      batch_mode: digest
+      subject_prefix: "[AHHA News]"
+      from_name: "AHHA News Bot"
+      from_email: ""
+      recipients: []
+      smtp:
+        host: ""
+        port: 587
+        use_tls: true
+        use_ssl: false
+        username: ""
+        username_env: ""
+        password: ""
+        password_env: "SMTP_PASSWORD"
+        timeout_seconds: 20
+
+    - type: webhook
+      enabled: false
+      url: ""

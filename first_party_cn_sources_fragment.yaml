@@ -1,0 +1,299 @@
+# 复制到 APIs.yaml 的 sources: 下方即可
+# 目标：只补充一手/官方来源，减少第三方转载和论坛噪声。
+# 建议先 enabled: true 跑一轮，再看 data/source_health_YYYYMMDD.jsonl。
+
+# =========================
+# 中国人民银行 / 央行相关
+# =========================
+- id: pbc_news_main
+  name: 中国人民银行-新闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "monetary_policy"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: pbc_open_market_all
+  name: 中国人民银行-公开市场业务总页
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "monetary_policy"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: pbc_lpr
+  name: 中国人民银行-LPR公告
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "monetary_policy"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# 人民币汇率中间价：CFETS/中国货币网是实际发布端，央行授权发布。
+- id: chinamoney_rmb_midrate_notice
+  name: 中国货币网-人民币汇率中间价公告
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.chinamoney.com.cn/chinese/ccprnoticemain/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "fx"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# =========================
+# 国家外汇管理局 SAFE：外储/黄金储备重点
+# =========================
+- id: safe_fx_news
+  name: 国家外汇管理局-外汇新闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://m.safe.gov.cn/safe/whxw/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "fx"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: safe_data_interpretation
+  name: 国家外汇管理局-数据解读
+  enabled: true
+  source_type: webpage_list
+  url: "https://m.safe.gov.cn/safe/sjjd/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "fx"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: safe_fx_reserves
+  name: 国家外汇管理局-外汇储备
+  enabled: true
+  source_type: webpage_list
+  url: "https://m.safe.gov.cn/safe/whcb/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "fx"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: safe_statistics_list
+  name: 国家外汇管理局-统计数据列表
+  enabled: true
+  source_type: webpage_list
+  url: "https://m.safe.gov.cn/safe/tjsjlb/index.html"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "fx"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# =========================
+# 国家统计局 NBS：宏观数据一手源
+# =========================
+- id: nbs_latest_rss
+  name: 国家统计局-最新发布RSS
+  enabled: true
+  source_type: rss
+  url: "https://www.stats.gov.cn/sj/zxfb/rss.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "statistics"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: nbs_data_interpretation_rss
+  name: 国家统计局-数据解读RSS
+  enabled: true
+  source_type: rss
+  url: "https://www.stats.gov.cn/sj/sjjd/rss.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "statistics"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# =========================
+# 中国政府网：政策/国务院一手源
+# =========================
+- id: govcn_yaowen
+  name: 中国政府网-要闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.gov.cn/yaowen/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: govcn_zhengce
+  name: 中国政府网-政策
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.gov.cn/zhengce/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: govcn_gwyzcwj
+  name: 中国政府网-国务院政策文件
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.gov.cn/zhengce/zhengcewenjianku/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# =========================
+# 新华社/新华网：中央通讯社一手媒体源
+# =========================
+- id: xinhua_politics_rss
+  name: 新华网-时政RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/politics/news_politics.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: xinhua_world_rss
+  name: 新华网-国际RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/world/news_world.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "geopolitics"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: xinhua_finance_rss
+  name: 新华网-金融RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/finance/news_finance.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "market_commentary"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: xinhua_fortune_rss
+  name: 新华网-财经RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/fortune/news_fortune.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "macro"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: xinhua_energy_rss
+  name: 新华网-能源RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/energy/news_energy.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "commodity_energy"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: xinhua_tech_rss
+  name: 新华网-科技RSS
+  enabled: true
+  source_type: rss
+  url: "http://www.xinhuanet.com/tech/news_tech.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "technology_industry"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# =========================
+# 央视网/央视新闻：总台一手媒体源
+# 注意：部分 CCTV 旧 RSS 可能不稳定；如 no_valid_time/stale 就关闭对应项。
+# =========================
+- id: cctv_news_home
+  name: 央视网-新闻首页
+  enabled: true
+  source_type: webpage_list
+  url: "https://news.cctv.com/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: cctv_china_news
+  name: 央视网-国内新闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://news.cctv.com/china/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: cctv_world_news
+  name: 央视网-国际新闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://news.cctv.com/world/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "geopolitics"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: cctv_economy_news
+  name: 央视网-经济新闻
+  enabled: true
+  source_type: webpage_list
+  url: "https://news.cctv.com/financial/"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "macro"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# 旧 RSS，官方页面列出过；建议先默认关闭，作为 fallback 测试。
+- id: cctv_xwlb_rss_legacy
+  name: 央视网-新闻联播RSS旧源
+  enabled: false
+  source_type: rss
+  url: "http://www.cctv.com/program/rss/02/09/index.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: cctv_cctv13_rss_legacy
+  name: 央视网-CCTV新闻RSS旧源
+  enabled: false
+  source_type: rss
+  url: "http://www.cctv.com/program/rss/03/01/index.xml"
+  country: "CN"
+  language: "zh-CN"
+  default_event_type: "policy_general"
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"

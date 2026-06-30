@@ -1,0 +1,187 @@
+# v10.3 官方一手源修正版片段
+# 用法：复制到 APIs.yaml 的 sources: 下方。
+# 说明：
+# - SAFE 改用 www.safe.gov.cn，避免 m.safe.gov.cn 在部分 Windows/OpenSSL 环境 SSL 握手失败。
+# - 新华网 RSS 官方源没有 pubDate，因此开启 parsing.fetch_article_date，从原文页回填发布时间。
+# - 央视网/中国政府网页面往往列表页无日期，因此开启 fetch_article_date。
+# - 如果某源仍显示 empty/error，先在 source_health_YYYYMMDD.jsonl 中确认具体错误，再关闭该源。
+
+  # ========== 国家外汇管理局 SAFE：外储/黄金/外汇数据核心源 ==========
+  - id: safe_data_interpretation
+    name: 国家外汇管理局-数据解读
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/sjjd/index.html"
+    base_url: "https://www.safe.gov.cn/safe/sjjd/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: false
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  - id: safe_fx_reserves
+    name: 国家外汇管理局-外汇储备
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/whcb/index.html"
+    base_url: "https://www.safe.gov.cn/safe/whcb/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 8
+    require_date: true
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: false
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  - id: safe_statistics_list
+    name: 国家外汇管理局-统计数据
+    source_type: webpage_list
+    enabled: true
+    url: "https://www.safe.gov.cn/safe/tjsj1/index.html"
+    base_url: "https://www.safe.gov.cn/safe/tjsj1/"
+    default_event_type: "statistics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["www.safe.gov.cn"]
+    min_title_length: 6
+    require_date: false
+    date_next_siblings: 8
+    date_parent_depth: 2
+    fetch_article_date: true
+    request:
+      timeout_seconds: 20
+      ssl_legacy: true
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+  # ========== 新华网官方 RSS：官方但缺 pubDate，用原文页回填时间 ==========
+  - id: xinhua_politics_rss_article_date
+    name: 新华网-时政RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/politics/news_politics.xml"
+    default_event_type: "policy_general"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_world_rss_article_date
+    name: 新华网-国际RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/world/news_world.xml"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_finance_rss_article_date
+    name: 新华网-金融RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/finance/news_finance.xml"
+    default_event_type: "market_commentary"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_fortune_rss_article_date
+    name: 新华网-财经RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/fortune/news_fortune.xml"
+    default_event_type: "market_commentary"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  - id: xinhua_energy_rss_article_date
+    name: 新华网-能源RSS-原文时间回填
+    source_type: rss
+    enabled: true
+    url: "http://www.xinhuanet.com/energy/news_energy.xml"
+    default_event_type: "commodity_energy"
+    country: "CN"
+    language: "zh-CN"
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    parsing:
+      fetch_article_date: true
+
+  # ========== 央视网：列表页常缺时间，用原文页回填 ==========
+  - id: cctv_news_home_article_date
+    name: 央视网-新闻频道-原文时间回填
+    source_type: webpage_list
+    enabled: true
+    url: "https://news.cctv.com/"
+    base_url: "https://news.cctv.com/"
+    default_event_type: "news"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["news.cctv.com", "jingji.cctv.com", "tv.cctv.com", "www.cctv.com"]
+    min_title_length: 8
+    require_date: true
+    fetch_article_date: true
+    include_url_patterns: ["cctv.com", "cctv.cn"]
+    exclude_title_keywords: ["新闻联播", "焦点访谈", "点击加载更多", "列表浏览", "卡片浏览"]
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+
+  - id: cctv_world_article_date
+    name: 央视网-国际新闻-原文时间回填
+    source_type: webpage_list
+    enabled: true
+    url: "https://news.cctv.com/world/"
+    base_url: "https://news.cctv.com/world/"
+    default_event_type: "geopolitics"
+    country: "CN"
+    language: "zh-CN"
+    allowed_domains: ["news.cctv.com"]
+    min_title_length: 8
+    require_date: true
+    fetch_article_date: true
+    include_url_patterns: ["news.cctv.com"]
+    request:
+      timeout_seconds: 20
+      headers:
+        User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"

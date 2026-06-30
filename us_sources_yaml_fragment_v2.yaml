@@ -1,0 +1,247 @@
+# ===== US sources YAML fragment =====
+# Copy these items into the existing `sources:` list in APIs.yaml.
+# Official sources are enabled by default. Google News wrappers are disabled by default.
+
+- id: us_fed_press_all
+  name: Federal Reserve - All Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/press_all.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_fed_monetary_policy
+  name: Federal Reserve - Monetary Policy Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/press_monetary.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_sec_press_releases
+  name: SEC - Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.sec.gov/news/pressreleases.rss"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "AHHA-NewsBot/1.0 contact: ahharocks@proton.me"
+
+- id: us_sec_litigation_releases
+  name: SEC - Litigation Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.sec.gov/enforcement-litigation/litigation-releases/rss"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "AHHA-NewsBot/1.0 contact: ahharocks@proton.me"
+
+- id: us_eia_today_in_energy
+  name: EIA - Today in Energy
+  enabled: true
+  source_type: rss
+  url: "https://www.eia.gov/rss/todayinenergy.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_eia_press_releases
+  name: EIA - Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.eia.gov/rss/press_rss.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_cftc_general_press
+  name: CFTC - General Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_ftc_press_releases
+  name: FTC - Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.ftc.gov/feeds/press-release.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_ftc_competition_press
+  name: FTC - Competition Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.ftc.gov/feeds/press-release-competition.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_whitehouse_briefings
+  name: White House - Briefings & Statements
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.whitehouse.gov/briefings-statements/"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_whitehouse_fact_sheets
+  name: White House - Fact Sheets
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.whitehouse.gov/fact-sheets/"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_treasury_press_releases
+  name: U.S. Treasury - Press Releases
+  enabled: true
+  source_type: webpage_list
+  url: "https://home.treasury.gov/news/press-releases"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_doj_antitrust_press
+  name: DOJ Antitrust - Press Releases
+  enabled: true
+  source_type: webpage_list
+  url: "https://www.justice.gov/atr/press-releases"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_npr_business
+  name: NPR - Business
+  enabled: true
+  source_type: rss
+  url: "https://feeds.npr.org/1006/rss.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_cnbc_top_news
+  name: CNBC - Top News
+  enabled: true
+  source_type: rss
+  url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_cnbc_markets
+  name: CNBC - Markets
+  enabled: true
+  source_type: rss
+  url: "https://www.cnbc.com/id/10001147/device/rss/rss.html"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_wsj_markets
+  name: WSJ - Markets
+  enabled: true
+  source_type: rss
+  url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_wsj_world
+  name: WSJ - World News
+  enabled: true
+  source_type: rss
+  url: "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_marketwatch_top
+  name: MarketWatch - Top Stories
+  enabled: true
+  source_type: rss
+  url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+# --- High-volume Google News wrappers, not official feeds. Enable one by one if needed. ---
+
+- id: us_google_reuters_business_24h
+  name: Google News - Reuters Business 24h
+  enabled: false
+  source_type: rss
+  url: "https://news.google.com/rss/search?q=site%3Areuters.com%20business%20OR%20markets%20OR%20stocks%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_google_ap_business_24h
+  name: Google News - AP Business 24h
+  enabled: false
+  source_type: rss
+  url: "https://news.google.com/rss/search?q=site%3Aapnews.com%20business%20OR%20economy%20OR%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"
+
+- id: us_google_bloomberg_markets_24h
+  name: Google News - Bloomberg Markets 24h
+  enabled: false
+  source_type: rss
+  url: "https://news.google.com/rss/search?q=site%3Abloomberg.com%20markets%20OR%20stocks%20OR%20economy%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+  country: US
+  language: en-US
+  timeout: 20
+  headers:
+    User-Agent: "Mozilla/5.0 AHHA-NewsBot/1.0"

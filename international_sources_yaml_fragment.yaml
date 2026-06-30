@@ -1,0 +1,250 @@
+# International information sources to paste under `sources:` in APIs.yaml
+# These sources are mostly official RSS feeds or official webpage_list pages.
+# Keep `enabled: true` for the first test run, then review data/source_health_YYYYMMDD.jsonl.
+
+# =========================
+# US central bank / regulator
+# =========================
+- id: fed_press_all
+  name: Federal Reserve - All Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/press_all.xml"
+  country: US
+  language: en-US
+  default_event_type: monetary_policy
+  tags: [international, us, central_bank, federal_reserve]
+
+- id: fed_press_monetary_policy
+  name: Federal Reserve - Monetary Policy Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/press_monetary.xml"
+  country: US
+  language: en-US
+  default_event_type: monetary_policy
+  tags: [international, us, central_bank, monetary_policy, federal_reserve]
+
+- id: fed_speeches_testimony
+  name: Federal Reserve - Speeches and Testimony
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/speeches_and_testimony.xml"
+  country: US
+  language: en-US
+  default_event_type: monetary_policy
+  tags: [international, us, central_bank, speeches, federal_reserve]
+
+- id: fed_h15_selected_rates
+  name: Federal Reserve - Selected Interest Rates H.15
+  enabled: true
+  source_type: rss
+  url: "https://www.federalreserve.gov/feeds/h15.xml"
+  country: US
+  language: en-US
+  default_event_type: statistics
+  tags: [international, us, rates, statistics, federal_reserve]
+
+- id: sec_press_releases
+  name: SEC - Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.sec.gov/news/pressreleases.rss"
+  country: US
+  language: en-US
+  default_event_type: regulation
+  tags: [international, us, sec, regulation]
+
+- id: sec_litigation_releases
+  name: SEC - Litigation Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.sec.gov/enforcement-litigation/litigation-releases/rss"
+  country: US
+  language: en-US
+  default_event_type: regulation
+  tags: [international, us, sec, litigation, enforcement]
+
+# =========================
+# Europe / UK / Japan central banks
+# =========================
+- id: ecb_press
+  name: ECB - Press Releases, Speeches, Interviews and Transcripts
+  enabled: true
+  source_type: rss
+  url: "https://www.ecb.europa.eu/rss/press.html"
+  country: EU
+  language: en
+  default_event_type: monetary_policy
+  tags: [international, eu, central_bank, ecb, monetary_policy]
+
+- id: ecb_statistics_press
+  name: ECB - Statistical Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.ecb.europa.eu/rss/stats.html"
+  country: EU
+  language: en
+  default_event_type: statistics
+  tags: [international, eu, ecb, statistics]
+
+- id: boe_news
+  name: Bank of England - News
+  enabled: true
+  source_type: rss
+  url: "https://www.bankofengland.co.uk/rss/news"
+  country: UK
+  language: en-GB
+  default_event_type: monetary_policy
+  tags: [international, uk, central_bank, bank_of_england]
+
+- id: boe_speeches
+  name: Bank of England - Speeches
+  enabled: true
+  source_type: rss
+  url: "https://www.bankofengland.co.uk/rss/speeches"
+  country: UK
+  language: en-GB
+  default_event_type: monetary_policy
+  tags: [international, uk, central_bank, speeches, bank_of_england]
+
+- id: boj_whats_new
+  name: Bank of Japan - What's New
+  enabled: true
+  source_type: rss
+  url: "https://www.boj.or.jp/en/rss/whatsnew.xml"
+  country: JP
+  language: en
+  default_event_type: monetary_policy
+  tags: [international, japan, central_bank, boj, monetary_policy]
+
+- id: boj_statistics
+  name: Bank of Japan - Statistics RSS
+  enabled: true
+  source_type: rss
+  url: "https://www.boj.or.jp/en/rss/statistics.xml"
+  country: JP
+  language: en
+  default_event_type: statistics
+  tags: [international, japan, boj, statistics]
+
+# =========================
+# International financial institutions
+# =========================
+- id: bis_press_releases
+  name: BIS - Press Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.bis.org/doclist/all_pressrels.rss"
+  country: INTL
+  language: en
+  default_event_type: monetary_policy
+  tags: [international, bis, central_bank, financial_stability]
+
+- id: bis_central_bank_speeches
+  name: BIS - Central Bankers' Speeches
+  enabled: true
+  source_type: rss
+  url: "https://www.bis.org/doclist/cbspeeches.rss"
+  country: INTL
+  language: en
+  default_event_type: monetary_policy
+  tags: [international, bis, central_bank, speeches]
+
+- id: bis_statistics
+  name: BIS - Statistical Releases
+  enabled: true
+  source_type: rss
+  url: "https://www.bis.org/doclist/all_statistics.rss"
+  country: INTL
+  language: en
+  default_event_type: statistics
+  tags: [international, bis, statistics]
+
+# =========================
+# Commodities / energy / geopolitics
+# =========================
+- id: eia_rss_whats_new
+  name: US EIA - What's New
+  enabled: true
+  source_type: rss
+  url: "https://www.eia.gov/rss/todayinenergy.xml"
+  country: US
+  language: en-US
+  default_event_type: commodity_energy
+  tags: [international, us, energy, oil, gas, eia]
+
+- id: ustr_press_releases
+  name: USTR - Press Releases
+  enabled: true
+  source_type: webpage_list
+  url: "https://ustr.gov/about-us/policy-offices/press-office/press-releases"
+  country: US
+  language: en-US
+  default_event_type: geopolitics
+  tags: [international, us, trade, tariff, ustr]
+
+- id: us_treasury_press_releases
+  name: US Treasury - Press Releases
+  enabled: true
+  source_type: webpage_list
+  url: "https://home.treasury.gov/news/press-releases"
+  country: US
+  language: en-US
+  default_event_type: geopolitics
+  tags: [international, us, treasury, sanctions, fiscal_policy]
+
+- id: ofac_press_releases
+  name: OFAC - Sanctions Press Releases
+  enabled: true
+  source_type: webpage_list
+  url: "https://ofac.treasury.gov/press-releases"
+  country: US
+  language: en-US
+  default_event_type: geopolitics
+  tags: [international, us, sanctions, ofac, treasury]
+
+# =========================
+# General international news
+# =========================
+- id: bbc_world
+  name: BBC News - World
+  enabled: true
+  source_type: rss
+  url: "http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/world/rss.xml"
+  country: UK
+  language: en-GB
+  default_event_type: geopolitics
+  tags: [international, news, world, bbc]
+
+- id: bbc_business
+  name: BBC News - Business
+  enabled: true
+  source_type: rss
+  url: "http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/business/rss.xml"
+  country: UK
+  language: en-GB
+  default_event_type: market_commentary
+  tags: [international, news, business, bbc]
+
+# Optional: Google News wrappers for Reuters/AP. They are useful for testing but not official source feeds.
+# Enable only if you accept Google News as an aggregator layer.
+- id: google_news_reuters_business
+  name: Google News - Reuters Business Search
+  enabled: false
+  source_type: rss
+  url: "https://news.google.com/rss/search?q=site%3Areuters.com%2Fbusiness&hl=en-US&gl=US&ceid=US%3Aen"
+  country: INTL
+  language: en-US
+  default_event_type: market_commentary
+  tags: [international, aggregator, reuters, business]
+
+- id: google_news_ap_business
+  name: Google News - AP Business Search
+  enabled: false
+  source_type: rss
+  url: "https://news.google.com/rss/search?q=site%3Aapnews.com%2Fbusiness&hl=en-US&gl=US&ceid=US%3Aen"
+  country: INTL
+  language: en-US
+  default_event_type: market_commentary
+  tags: [international, aggregator, ap, business]

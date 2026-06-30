@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AHHA News Dashboard</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0f1117; --panel:#171c25; --panel2:#1f2633; --text:#e9edf5; --muted:#9aa7ba; --border:#30384a; --accent:#7aa2ff; --chip:#263a5d; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    header{padding:22px 8vw;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:20px} h1{margin:0;font-size:24px} .sub{color:var(--muted);margin-top:6px}.status{color:var(--muted);font-size:14px}
+    main{display:grid;grid-template-columns:360px minmax(520px,1fr) 420px;gap:18px;padding:20px 8vw 40px} @media(max-width:1300px){main{grid-template-columns:330px 1fr}.chat{grid-column:1/3}} @media(max-width:900px){main{display:block;padding:14px}.panel{margin-bottom:14px}}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}.panel-body{padding:18px}.filters label{display:block;color:#bcd0ed;font-size:14px;margin:14px 0 8px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px} input,select,textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:15px} textarea{min-height:110px;resize:vertical}.btn{background:#7aa2ff;color:#091120;border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}
+    .list-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}.events{min-height:400px}.event{padding:18px 20px;border-bottom:1px solid var(--border);position:relative}.event:hover{background:rgba(255,255,255,.025)}.event-top{display:flex;gap:10px;align-items:flex-start}.event input[type="checkbox"]{width:auto;margin-top:5px}.title{font-weight:800;font-size:17px;line-height:1.35}.meta{margin:7px 0;color:#a9b7cc;font-size:14px;display:flex;gap:10px;flex-wrap:wrap}.summary{line-height:1.6;margin-top:8px}.score{position:absolute;top:18px;right:20px;background:var(--chip);border-radius:999px;padding:4px 9px;font-weight:700;color:#bdd3ff}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{background:var(--chip);color:#d7e6ff;border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:4px 9px;font-size:12px}.impact{margin-top:10px;color:#d9e7ff;background:rgba(122,162,255,.08);border-left:3px solid var(--accent);padding:9px 10px;border-radius:8px;line-height:1.5}.asset{font-size:12px;color:#c9d5e8;margin-top:6px}.pager{display:flex;gap:14px;align-items:center;justify-content:center;padding:18px}.chat .panel-body{display:flex;flex-direction:column;gap:12px}.answer{white-space:pre-wrap;line-height:1.65;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;min-height:160px;color:#e6edf9}.selected{font-size:13px;color:var(--muted)} a{color:#8ab4ff}.small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<header>
+  <div><h1>AHHA News Dashboard</h1><div class="sub">本地新闻搜索与过滤面板。支持勾选新闻后与 LLM 对话。</div></div>
+  <div class="status" id="status">API 检查中...</div>
+</header>
+<main>
+  <aside class="panel filters"><div class="panel-body">
+    <label>搜索关键词</label><input id="q" placeholder="例如：央行、证监会、腾讯、NVIDIA" />
+    <label>importance score 区间</label><div class="row"><select id="minImportance"><option value="">最低分：不限</option></select><select id="maxImportance"><option value="">最高分：不限</option></select></div>
+    <label>信息源 source</label><select id="source"><option value="">全部来源</option></select>
+    <label>事件类型</label><select id="eventType"><option value="">全部类型</option></select>
+    <label>标签 tag</label><select id="tag"><option value="">全部标签</option></select>
+    <label>日期范围</label><div class="row"><input id="dateFrom" type="date" /><input id="dateTo" type="date" /></div>
+    <div class="actions"><button class="btn" id="searchBtn">搜索</button><button class="btn secondary" id="resetBtn">重置</button></div>
+    <div class="hint">说明：搜索结果默认按发布时间从近到远排序。LLM 分类字段需要先在 APIs.yaml 中启用 runtime.llm 并重新运行 main.py 才会写入数据库。</div>
+  </div></aside>
+
+  <section class="panel"><div class="list-head"><div id="resultInfo">加载中...</div><button class="btn secondary" id="refreshBtn">刷新</button></div><div class="events" id="events"></div><div class="pager"><button class="btn secondary" id="prevBtn">上一页</button><span class="small" id="pageInfo">offset=0</span><button class="btn secondary" id="nextBtn">下一页</button></div></section>
+
+  <aside class="panel chat"><div class="panel-body">
+    <h2 style="margin:0;font-size:18px">LLM 对话</h2>
+    <div class="selected" id="selectedInfo">已选择 0 条新闻</div>
+    <textarea id="question" placeholder="勾选左侧新闻后提问，例如：这些新闻对哪些资产影响最大？有没有交易含义？哪些可能是误分类？"></textarea>
+    <button class="btn" id="askBtn">基于所选新闻提问</button>
+    <div class="answer" id="answer">等待提问...</div>
+    <div class="hint">如果提示 LLM disabled，请在 APIs.yaml 设置 runtime.llm.enabled: true，并确认 Ollama 正在运行。</div>
+  </div></aside>
+</main>
+<script>
+const state={limit:30,offset:0,total:0,items:[],selected:new Set()};
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function fillScore(){for(let i=1;i<=10;i++){let a=document.createElement('option');a.value=i;a.textContent=`最低分：${i}`;el('minImportance').appendChild(a);let b=document.createElement('option');b.value=i;b.textContent=`最高分：${i}`;el('maxImportance').appendChild(b)}}
+function params(){const p=new URLSearchParams();const map={q:'q',source:'source_id',eventType:'event_type',tag:'tag',dateFrom:'date_from',dateTo:'date_to',minImportance:'min_importance',maxImportance:'max_importance'};for(const [id,k] of Object.entries(map)){const v=el(id).value.trim();if(v)p.set(k,v)}p.set('limit',state.limit);p.set('offset',state.offset);return p}
+async function health(){try{const r=await fetch('/health');const d=await r.json();el('status').textContent=`API 正常 · DB: ${d.db_path} · LLM: ${d.llm?.enabled?`${d.llm.provider}/${d.llm.model}`:'disabled'}`}catch(e){el('status').textContent='API 异常：'+e}}
+async function filters(){const r=await fetch('/filters');const d=await r.json();for(const s of d.sources||[]){let o=document.createElement('option');o.value=s.value;o.textContent=`${s.label} (${s.count})`;el('source').appendChild(o)}for(const t of d.event_types||[]){let o=document.createElement('option');o.value=t.value;o.textContent=`${t.value} (${t.count})`;el('eventType').appendChild(o)}for(const t of d.tags||[]){let o=document.createElement('option');o.value=t.value;o.textContent=`${t.value} (${t.count})`;el('tag').appendChild(o)}}
+async function load(){const r=await fetch('/events?'+params().toString());const d=await r.json();state.total=d.total;state.items=d.items||[];render()}
+function render(){const box=el('events');box.innerHTML='';el('resultInfo').innerHTML=`共 <b>${state.total}</b> 条结果，当前显示 ${state.total?state.offset+1:0}-${Math.min(state.offset+state.limit,state.total)}`;el('pageInfo').textContent=`offset=${state.offset}`;el('prevBtn').disabled=state.offset<=0;el('nextBtn').disabled=state.offset+state.limit>=state.total;if(!state.items.length){box.innerHTML='<div class="event">没有结果</div>';return}for(const e of state.items){const tags=[...(e.frontend_tags||[]),...(e.event_tags||[])].filter(Boolean).slice(0,12);const assets=(e.affected_assets||[]).slice(0,4);const div=document.createElement('div');div.className='event';div.innerHTML=`<div class="score">${esc(e.importance_score)}/10</div><div class="event-top"><input type="checkbox" data-id="${esc(e.event_id)}" ${state.selected.has(e.event_id)?'checked':''}/><div><div class="title">${esc(e.title)}</div><div class="meta"><span>${esc(e.published_at||'未知时间')}</span><span>${esc(e.source_name)}</span><span>${esc(e.event_type)}</span>${e.llm_status?`<span>LLM:${esc(e.llm_status)}</span>`:''}</div><div class="summary">${esc(e.summary||'')}</div>${e.impact_summary?`<div class="impact">影响判断：${esc(e.impact_summary)}</div>`:''}${assets.length?`<div class="asset">${assets.map(a=>`${esc(a.asset_name||a.symbol||a.asset_type)}: ${esc(a.impact_direction)} (${esc(a.impact_score)})`).join(' · ')}</div>`:''}<div class="chips">${tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>${e.url?`<div class="small" style="margin-top:8px"><a href="${esc(e.url)}" target="_blank">打开原文</a></div>`:''}</div></div>`;box.appendChild(div)}box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.addEventListener('change',e=>{const id=e.target.dataset.id;if(e.target.checked)state.selected.add(id);else state.selected.delete(id);updateSelected()}));updateSelected()}
+function updateSelected(){el('selectedInfo').textContent=`已选择 ${state.selected.size} 条新闻`}
+async function ask(){const q=el('question').value.trim();if(!q){alert('请先输入问题');return}el('askBtn').disabled=true;el('answer').textContent='LLM 思考中...';try{const r=await fetch('/llm/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,event_ids:[...state.selected]})});const d=await r.json();if(!r.ok)throw new Error(d.detail||JSON.stringify(d));el('answer').textContent=d.answer||'(空回答)'}catch(e){el('answer').textContent='请求失败：'+e.message}finally{el('askBtn').disabled=false}}
+el('searchBtn').onclick=()=>{state.offset=0;load()};el('refreshBtn').onclick=load;el('resetBtn').onclick=()=>{['q','source','eventType','tag','dateFrom','dateTo','minImportance','maxImportance'].forEach(id=>el(id).value='');state.offset=0;load()};el('prevBtn').onclick=()=>{state.offset=Math.max(0,state.offset-state.limit);load()};el('nextBtn').onclick=()=>{state.offset+=state.limit;load()};el('askBtn').onclick=ask;fillScore();health();filters().then(load);
+</script>
+</body></html>

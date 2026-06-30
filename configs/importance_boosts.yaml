@@ -1,0 +1,81 @@
+# 用户阶段性关注主题打分配置。
+# 用途：让一些短期关注事件（世界杯、高考、两会、台风、某公司、某行业会议等）
+# 在规则过滤前先获得加分，从而进入 LLM 校验与推送候选。
+#
+# 修改方式：
+# - 想临时关注某主题：enabled: true
+# - 过了这阵子不想看：enabled: false
+# - 想更容易出线：提高 boost_score 或 min_score
+# - 想避免过度推送：降低 max_score 或增加 exclude_keywords
+
+enabled: true
+
+topics:
+  - id: world_cup
+    name: 世界杯
+    enabled: true
+    keywords:
+      - 世界杯
+      - 世预赛
+      - FIFA
+      - World Cup
+      - 国际足联
+      - 足球世界杯
+    exclude_keywords: []
+    boost_score: 3
+    min_score: 4
+    max_score: 7
+    tags:
+      - 世界杯
+      - 体育事件
+    event_type_if_other: sports_event
+    preserve_after_llm: true
+    reason: 用户当前阶段关注世界杯、国际足球赛事、FIFA相关新闻
+    llm_guidance: 如果新闻与世界杯、主办国、转播权、赞助商、体育博彩监管、重大赛事安全直接相关，可以适当提高 importance_score；普通体育花絮不要过度提高。
+
+  - id: gaokao
+    name: 高考
+    enabled: false
+    keywords:
+      - 高考
+      - 全国高考
+      - 普通高校招生
+      - 志愿填报
+      - 录取分数线
+      - 招生考试
+      - 高校录取
+    exclude_keywords:
+      - 高考祝福
+      - 加油高考
+    boost_score: 3
+    min_score: 4
+    max_score: 7
+    tags:
+      - 高考
+      - 教育事件
+    event_type_if_other: education_event
+    preserve_after_llm: true
+    reason: 用户当前阶段关注高考、招生、志愿填报、录取政策相关新闻
+    llm_guidance: 如果新闻涉及教育部政策、招生录取、考试安排、分数线、志愿填报、社会影响，importance_score 至少给 4；普通地方校园活动、祝福类软新闻不要过度提高。
+
+  # 示例：未来想关注台风/极端天气时，改 enabled: true 即可。
+  - id: typhoon_extreme_weather
+    name: 台风与极端天气
+    enabled: true
+    keywords:
+      - 台风
+      - 暴雨
+      - 洪水
+      - 防汛
+      - 红色预警
+      - 极端天气
+    boost_score: 3
+    min_score: 4
+    max_score: 8
+    tags:
+      - 极端天气
+      - 自然灾害
+    event_type_if_other: natural_disaster
+    preserve_after_llm: true
+    reason: 用户阶段性关注台风、暴雨、防汛、极端天气事件
+    llm_guidance: 如果事件可能影响交通、农业、能源、电力、保险、航运或区域经济，可提高评分并说明受影响资产。

@@ -1,0 +1,105 @@
+# ============================================================
+# AHHA News Pusher - LLM online configuration options
+# 用法：在 APIs.yaml 里找到 runtime.llm，把整个 llm: 块替换为下面其中一个方案。
+# 注意：不要同时启用两个方案；保留一个 llm: 块即可。
+# ============================================================
+
+# ------------------------------------------------------------
+# 方案 A：通过本地 Ollama 调用 Ollama Cloud 在线模型
+# 适合：继续使用现有 provider: ollama 代码路径，但模型实际在 Ollama Cloud 上跑。
+# 前置步骤：
+#   1) 升级 Ollama 到支持 cloud models 的版本
+#   2) PowerShell 运行：ollama signin
+#   3) 拉取云模型，例如：ollama pull gpt-oss:20b-cloud
+#   4) 确认：ollama run gpt-oss:20b-cloud
+# ------------------------------------------------------------
+runtime:
+  llm:
+    enabled: true
+    provider: "ollama"
+    base_url: "http://localhost:11434"
+    model: "gpt-oss:20b-cloud"
+    timeout_seconds: 300
+    temperature: 0.0
+
+    # 每轮最多用 LLM 校验多少条。在线模型速度更快，但先不要太大，避免成本/频率问题。
+    max_events_per_round: 20
+
+    # 规则重要性低于该值的新闻不送 LLM；想让 LLM 全部校验可设为 1。
+    min_rule_importance_for_llm: 2
+
+    # true = 只有 LLM 成功校验的新闻才推送；false = LLM 失败时仍用规则结果推送。
+    require_ok_for_push: true
+
+    event_analysis_prompt: "prompts/event_analysis_zh.txt"
+    chat_prompt: "prompts/chat_with_events_zh.txt"
+
+
+# ------------------------------------------------------------
+# 方案 B：直接调用在线模型服务，OpenAI-compatible API
+# 适合：DeepSeek / OpenAI / 通义千问兼容模式 / OpenRouter / 其他兼容 Chat Completions 的服务。
+# 用法：
+#   1) 只复制下面 runtime.llm 这一块，替换上面的方案 A。
+#   2) 把 base_url 和 model 改成你的服务商给出的值。
+#   3) 在系统环境变量里设置 LLM_API_KEY，不要把 key 明文写进 yaml。
+#
+# Windows PowerShell 临时设置示例：
+#   $env:LLM_API_KEY="你的key"
+#
+# Windows 永久设置示例：
+#   setx LLM_API_KEY "你的key"
+#   然后重启 VS Code。
+# ------------------------------------------------------------
+# runtime:
+#   llm:
+#     enabled: true
+#     provider: "openai_compatible"
+#     base_url: "https://api.example.com/v1"
+#     api_key_env: "LLM_API_KEY"
+#     model: "your-online-model-name"
+#     timeout_seconds: 120
+#     temperature: 0.0
+#
+#     max_events_per_round: 30
+#     min_rule_importance_for_llm: 2
+#     require_ok_for_push: true
+#
+#     event_analysis_prompt: "prompts/event_analysis_zh.txt"
+#     chat_prompt: "prompts/chat_with_events_zh.txt"
+
+
+# ------------------------------------------------------------
+# 常见服务商示例：只作为填法示例，最终以你的服务商控制台为准。
+# ------------------------------------------------------------
+
+# DeepSeek OpenAI-compatible 示例：
+# runtime:
+#   llm:
+#     enabled: true
+#     provider: "openai_compatible"
+#     base_url: "https://api.deepseek.com/v1"
+#     api_key_env: "DEEPSEEK_API_KEY"
+#     model: "deepseek-chat"
+#     timeout_seconds: 120
+#     temperature: 0.0
+#     max_events_per_round: 30
+#     min_rule_importance_for_llm: 2
+#     require_ok_for_push: true
+#     event_analysis_prompt: "prompts/event_analysis_zh.txt"
+#     chat_prompt: "prompts/chat_with_events_zh.txt"
+
+# OpenAI-compatible 示例：
+# runtime:
+#   llm:
+#     enabled: true
+#     provider: "openai_compatible"
+#     base_url: "https://api.openai.com/v1"
+#     api_key_env: "OPENAI_API_KEY"
+#     model: "请填入你账号可用的模型名"
+#     timeout_seconds: 120
+#     temperature: 0.0
+#     max_events_per_round: 30
+#     min_rule_importance_for_llm: 2
+#     require_ok_for_push: true
+#     event_analysis_prompt: "prompts/event_analysis_zh.txt"
+#     chat_prompt: "prompts/chat_with_events_zh.txt"
